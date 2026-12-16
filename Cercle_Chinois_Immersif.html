@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080708">
+<title>Cercle Chinois ⭕ — L'expérience</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+:root{--bg:#080708;--red:#f32945;--red2:#a80c27;--silver:#d8d2d3;--muted:#a69b9e;--line:#ffffff20}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:75px}body{margin:0;background:var(--bg);color:#f7f1f2;font-family:Manrope,Arial,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}::selection{background:var(--red);color:white}
+.progress{position:fixed;z-index:100;top:0;left:0;width:0;height:2px;background:linear-gradient(90deg,#ff243f,#ffc1c8);box-shadow:0 0 16px #ff243f}
+.nav{height:68px;position:fixed;z-index:80;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1180px)/2));background:#0907089c;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff12}
+.brand{font:600 14px 'Space Grotesk';letter-spacing:.14em;display:flex;align-items:center;gap:10px}.brand i{font-style:normal;color:#ff5268;font-size:23px;text-shadow:0 0 18px #ff263d}.brand b{color:#ff5268}
+.navlinks{display:flex;align-items:center;gap:27px;font-size:11px;color:#c7bfc1}.navlinks a:hover{color:#ff7585}.navlinks .contact{border:1px solid #ff526866;padding:10px 15px;color:#fff}
+.menu{display:none;background:none;border:0;color:white;font-size:23px}
+.mobile{display:none}
+.hero{height:235vh;position:relative;background:radial-gradient(ellipse at 50% 40%,#270a11,#0a0708 50%,#060506 100%)}
+.hero-sticky{height:100svh;min-height:570px;position:sticky;top:0;overflow:hidden;display:grid;place-items:center;isolation:isolate}
+.ambient{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#5a0b1c33,transparent 58%),linear-gradient(transparent 70%,#080708)}
+.floor{position:absolute;width:130vw;height:100vw;max-height:1200px;bottom:-55%;left:50%;transform:translateX(-50%) perspective(650px) rotateX(68deg);transform-origin:center top;background-image:linear-gradient(#ff526817 1px,transparent 1px),linear-gradient(90deg,#ff526817 1px,transparent 1px);background-size:55px 55px;mask-image:radial-gradient(ellipse,#000 20%,transparent 72%);opacity:.5}
+.intro-copy{position:absolute;z-index:8;top:15%;left:max(5vw,calc((100vw - 1180px)/2));max-width:390px;will-change:transform,opacity}
+.eyebrow{font:10px 'DM Mono';letter-spacing:.24em;color:#ff7c8b;text-transform:uppercase;display:flex;gap:10px;align-items:center}.eyebrow:before{content:"";width:25px;height:1px;background:#ff5268;box-shadow:0 0 10px #ff263d}
+h1{font:300 clamp(54px,7vw,91px)/.88 'Space Grotesk';letter-spacing:-.075em;margin:22px 0}.intro-copy h1 span{display:block;color:#ff344e;text-shadow:0 0 35px #ff263d55}
+.intro-copy p{font-size:13px;line-height:1.85;color:#c4b8bb;max-width:330px}.intro-copy a{display:inline-flex;margin-top:16px;background:#f32945;padding:13px 18px;font-size:10px;letter-spacing:.13em;font-weight:800;text-transform:uppercase;box-shadow:0 0 35px #ff263d44}
+.scene{position:absolute;width:min(78vw,850px);aspect-ratio:1;left:50%;top:58%;transform:translate(-50%,-50%);transform-style:preserve-3d;perspective:1300px;will-change:transform;z-index:3}
+#human3d{position:absolute;inset:0;width:100%;height:100%;z-index:2;display:block}.scene .world{display:none}
+.scene-light{position:absolute;inset:18%;border-radius:50%;background:#ff1c3c;filter:blur(100px);opacity:.22}
+.world{position:absolute;inset:7%;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-8deg)}
+.outer-ring{position:absolute;inset:0;border:2px solid #ff5a70;border-radius:50%;box-shadow:0 0 18px #ff263d77,inset 0 0 28px #ff263d22}
+.outer-ring:before{content:"";position:absolute;inset:12px;border:1px solid #ffd7dc66;border-radius:50%}
+.inner-ring{position:absolute;inset:14%;border:1px solid #ff8a98a6;border-radius:50%;box-shadow:0 0 25px #ff263d33,inset 0 0 20px #ff263d22}
+.disc{position:absolute;inset:7%;border-radius:50%;background:radial-gradient(circle at 50% 45%,#38101a 0,#1a0b10 45%,#0b080a 72%);border:1px solid #ff526855;box-shadow:inset 0 0 90px #ff183622,0 0 50px #ff173b24;transform:translateZ(-8px)}
+.disc:before{content:"";position:absolute;inset:19%;border:1px dashed #ff8c9a55;border-radius:50%}
+.axis{position:absolute;left:50%;top:4%;height:92%;width:1px;background:linear-gradient(transparent,#ff9aa7aa,transparent);transform:translateX(-50%)}
+.axis:after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 15px 4px #ff4059;transform:translate(-50%,-50%)}
+.person{position:absolute;width:94px;height:142px;transform-style:preserve-3d;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 10px 16px #000b)}
+.person.top{left:50%;top:5%;transform:translateX(-50%) translateZ(20px) rotate(180deg)}
+.person.bottom{left:50%;bottom:5%;transform:translateX(-50%) translateZ(20px)}
+.person .head{width:29px;height:31px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#ffe8e8,#c9a4a8 28%,#60434a 72%,#171014);border:1px solid #ffb7c055;box-shadow:0 0 13px #ff526833;z-index:2}
+.person .body{width:65px;height:82px;margin-top:-1px;border-radius:25px 25px 12px 12px;background:linear-gradient(110deg,#3d3439,#171317 45%,#09080a 75%);border:1px solid #ff718033;box-shadow:inset 8px 0 14px #fff1;position:relative}
+.person .body:before,.person .body:after{content:"";position:absolute;top:14px;width:17px;height:66px;border-radius:12px;background:linear-gradient(#40383d,#111);border:1px solid #ffffff13}
+.person .body:before{left:-12px;transform:rotate(12deg)}.person .body:after{right:-12px;transform:rotate(-12deg)}
+.person .label{font:9px 'DM Mono';letter-spacing:.18em;color:#ffb0ba;margin-top:9px;white-space:nowrap;text-shadow:0 0 12px #ff263d}
+.person .halo{position:absolute;top:-10px;width:88px;height:88px;border:1px solid #ff596e66;border-radius:50%;transform:translateZ(-4px);box-shadow:0 0 25px #ff263d22}
+.person.top .halo{top:-10px}
+.center-mark{position:absolute;left:50%;top:50%;width:70px;height:70px;border-radius:50%;transform:translate(-50%,-50%) translateZ(5px);border:1px solid #ff9aa8aa;display:grid;place-items:center;color:#ff9eaa;font:23px 'Space Grotesk';box-shadow:0 0 35px #ff263d44,inset 0 0 25px #ff263d22;background:#1a080d}
+.center-mark:after{content:"";position:absolute;inset:-12px;border:1px dashed #ff778566;border-radius:50%;animation:spin 18s linear infinite}
+.coord{position:absolute;color:#ff9aa5;font:9px 'DM Mono';letter-spacing:.13em}.coord.c1{left:12%;top:50%}.coord.c2{right:12%;top:50%}
+.pip{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 15px 5px #ff2e49}.pip.a{left:22%;top:25%}.pip.b{right:19%;bottom:25%}
+.side-data{position:absolute;z-index:7;right:max(4vw,calc((100vw - 1180px)/2));bottom:18%;font:9px/1.9 'DM Mono';letter-spacing:.13em;color:#a99da0;text-align:right}.side-data b{display:block;color:#ff7988;font-weight:400}
+.scroll-cue{position:absolute;z-index:8;bottom:23px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;color:#b9adb0;font:9px 'DM Mono';letter-spacing:.2em;white-space:nowrap}.scroll-cue i{display:block;width:1px;height:28px;background:linear-gradient(#ff5b70,transparent);animation:cue 1.4s infinite}
+.scene-counter{position:absolute;z-index:8;bottom:22px;left:25px;color:#ff7585;font:11px 'DM Mono'}
+.section{position:relative;padding:125px 0;overflow:hidden;background:#090708}.section.alt{background:#0d090b}.wrap{width:min(1140px,calc(100% - 54px));margin:auto;position:relative}
+.section:before{content:"";position:absolute;width:520px;height:520px;left:-300px;top:-240px;border-radius:50%;background:#9e0c2b;filter:blur(180px);opacity:.13;pointer-events:none}
+.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:25px;margin-bottom:50px}.num{font:10px 'DM Mono';letter-spacing:.2em;color:#ff7585}
+h2{font:300 clamp(40px,5.6vw,72px)/.95 'Space Grotesk';letter-spacing:-.065em;margin:17px 0}.heading h2 span,.text-red{color:#ff4059}
+.lead{font-size:13px;line-height:1.9;color:#b9adb0;max-width:550px;margin:0}
+.grid-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 26px;padding:12px 8px 34px;perspective:1400px;transform-style:preserve-3d}
+.card{min-height:240px;padding:27px;border:1px solid #ff53653b;border-radius:3px;background:linear-gradient(145deg,#241017dd,#0b080bea 72%);box-shadow:0 24px 55px #0009,inset 0 1px #ffffff13;transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .45s;transform-style:preserve-3d;position:relative;overflow:hidden;will-change:transform}.card:before{content:'';position:absolute;inset:0;background:linear-gradient(125deg,#ff52681b,transparent 42%,#ffffff08);pointer-events:none}.card:after{content:'';position:absolute;left:12%;right:12%;bottom:-18px;height:24px;background:#ff1c3c;filter:blur(28px);opacity:.2;transform:translateZ(-25px)}.card:nth-child(1){transform:translate3d(-5px,12px,35px) rotateY(8deg) rotateZ(-2deg)}.card:nth-child(2){transform:translate3d(0,-12px,65px) rotateY(-5deg) rotateZ(1.5deg)}.card:nth-child(3){transform:translate3d(8px,20px,20px) rotateY(-9deg) rotateZ(2deg)}.card:nth-child(4){transform:translate3d(0,-8px,55px) rotateY(7deg) rotateZ(1deg)}.card:nth-child(5){transform:translate3d(-8px,15px,28px) rotateY(-6deg) rotateZ(-2deg)}.card:nth-child(6){transform:translate3d(5px,-15px,72px) rotateY(8deg) rotateZ(2deg)}
+.card:hover{transform:translate3d(0,-18px,90px) rotateX(7deg) rotateY(-5deg) scale(1.025)!important;background:linear-gradient(145deg,#35101b,#10090d);border-color:#ff7184;box-shadow:0 35px 75px #000c,0 0 35px #ff263d22}
+.card small{font:10px 'DM Mono';letter-spacing:.18em;color:#ff6b7d}.card .glyph{font-size:26px;color:#ff6678;margin:27px 0 15px;text-shadow:0 0 20px #ff263d66}
+.card h3{font:500 19px 'Space Grotesk';margin:0 0 10px}.card p{font-size:11px;line-height:1.85;color:#ad9fa3;margin:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+.orbit-panel{height:430px;position:relative;display:grid;place-items:center;background:radial-gradient(ellipse,#330b17,#0b080a 65%);border:1px solid #ff526533;overflow:hidden;perspective:900px}
+.orbit-panel .mini{width:125px;height:125px;border-radius:50%;background:radial-gradient(circle at 30% 20%,#fff,#ff8e9d 6%,#ed2948 20%,#65091d 55%,#090709 80%);box-shadow:0 0 45px #ff263d,0 0 110px #ff263d77;position:relative}
+.orbit-panel .mini:before,.orbit-panel .mini:after{content:"";position:absolute;inset:-30%;border:2px solid #ffb0b9;border-left-color:transparent;border-radius:50%;transform:rotateX(68deg);animation:spin 8s linear infinite}
+.orbit-panel .mini:after{inset:-55%;border-width:1px;opacity:.5;animation-duration:16s;animation-direction:reverse}
+.orbit-panel .orbit-grid{position:absolute;inset:-20%;background:repeating-radial-gradient(circle,transparent 0 44px,#ff71831b 45px 46px);animation:spin 40s linear infinite}
+.panel-label{position:absolute;left:18px;bottom:17px;font:9px 'DM Mono';letter-spacing:.15em;color:#c3aeb3}
+.steps{border-top:1px solid var(--line)}.step{display:grid;grid-template-columns:38px 1fr;gap:14px;padding:19px 17px;margin:12px 0;border:1px solid #ff53652c;background:linear-gradient(110deg,#1d0c12,#0b080a);box-shadow:12px 18px 30px #0008;transform:perspective(800px) rotateY(-5deg) translateZ(12px);transition:.4s}.step:hover{padding-left:25px;transform:perspective(800px) rotateY(0deg) translateZ(35px);border-color:#ff6578}
+.step>i{font:11px 'DM Mono';color:#ff7182;font-style:normal}.step h3{font:500 17px 'Space Grotesk';margin:0 0 7px}.step p{font-size:11px;line-height:1.8;color:#ad9fa3;margin:0}
+.price-section{background:radial-gradient(ellipse at 50% 50%,#2b0a14,#090708 65%)}
+.price-card{max-width:900px;margin:auto;padding:clamp(28px,6vw,62px);border:1px solid #ff53656b;background:linear-gradient(135deg,#291019,#080607);box-shadow:28px 35px 90px #000c,0 0 55px #ff263d16,inset 0 1px #ffffff18;position:relative;overflow:hidden;transform:perspective(1300px) rotateY(-3deg) rotateX(2deg);transform-style:preserve-3d}
+.price-card:after{content:"⭕";position:absolute;right:-30px;top:-80px;font-size:260px;color:#ff344b0a}
+.price-row{display:flex;justify-content:space-between;gap:25px;align-items:flex-start;position:relative}.price{font:300 clamp(58px,8vw,88px)/1 'Space Grotesk';letter-spacing:-.08em;white-space:nowrap}.price small{display:block;text-align:right;font:9px 'DM Mono';letter-spacing:.15em;color:#b09da2;margin-top:10px}
+.price-card h2{font-size:clamp(38px,5vw,58px)}.price-card p{max-width:510px;font-size:12px;line-height:1.85;color:#b9adb0}
+.included{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;list-style:none;padding:0;margin:30px 0}.included li{font-size:11px;color:#e5dadd}.included li:before{content:"✦";color:#ff6578;margin-right:10px}
+.action{position:relative;display:inline-flex;background:#f32945;padding:15px 20px;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 0 35px #ff263d44;transition:.3s}.action:hover{transform:translateY(-4px);box-shadow:0 12px 38px #ff263d77}
+.note{position:relative;font-size:10px!important;color:#918388!important;margin-top:16px}
+.faq{display:grid;grid-template-columns:.75fr 1.25fr;gap:8%}.faq-list details{border:1px solid #ff53652b;background:linear-gradient(110deg,#1b0c11,#090708);padding:20px;margin:12px 0;box-shadow:12px 16px 30px #0008;transform:perspective(900px) rotateY(-3deg);transition:.35s}.faq-list details:last-child{border-bottom:1px solid #ff53652b}.faq-list details:hover{transform:perspective(900px) rotateY(0) translateZ(25px);border-color:#ff6578}
+summary{list-style:none;cursor:pointer;font:500 15px 'Space Grotesk';display:flex;justify-content:space-between;gap:15px}summary::-webkit-details-marker{display:none}summary:after{content:"+";color:#ff7182;font-size:20px}details[open] summary:after{content:"−"}
+.faq-list p{font-size:11px;line-height:1.85;color:#b3a5a9;margin:13px 0 0}
+footer{padding:32px 0;background:#050405;border-top:1px solid var(--line)}.footrow{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.snap{font:10px 'DM Mono';color:#ff8c99;border-bottom:1px solid #ff5268;padding-bottom:5px}.legal{font-size:9px;line-height:1.8;color:#827579;margin-top:23px;max-width:920px}
+.reveal{opacity:0;transform:translateY(38px) scale(.985);filter:blur(5px);transition:opacity .85s,transform .85s cubic-bezier(.16,.8,.2,1),filter .85s}.reveal.show{opacity:1;transform:none;filter:none}
+@keyframes spin{to{rotate:360deg}}@keyframes cue{0%,100%{transform:scaleY(.5);opacity:.4}50%{transform:scaleY(1);opacity:1}}
+@media(max-width:850px){.intro-copy{top:13%;left:5%;max-width:330px}.scene{width:90vw;top:62%}.side-data{right:3%;bottom:13%;font-size:8px}.grid-cards{grid-template-columns:repeat(2,1fr)}.split{gap:5%}}
+@media(max-width:620px){
+ .nav{height:60px;padding:0 17px}.navlinks{display:none}.menu{display:block}.mobile{position:absolute;top:60px;left:0;right:0;background:#0a0709;border-bottom:1px solid var(--line);padding:18px 20px;display:none;flex-direction:column;gap:18px;font-size:12px}.mobile.open{display:flex}
+ .hero{height:210svh}.hero-sticky{min-height:570px}.intro-copy{left:21px;right:20px;top:13%;max-width:360px}.intro-copy h1{font-size:clamp(52px,14vw,76px);margin:18px 0}.intro-copy p{font-size:11px;max-width:285px}.intro-copy a{font-size:9px;padding:12px 14px}
+ .scene{width:118vw;top:66%;left:50%}.side-data{right:15px;bottom:10%;font-size:7px}.scene-counter{left:16px;bottom:19px}.scroll-cue{bottom:19px;font-size:8px}
+ .wrap{width:calc(100% - 38px)}.section{padding:88px 0}.heading{margin-bottom:32px}.heading .num:last-child{display:none}h2{font-size:clamp(39px,11vw,56px)}.lead{font-size:11px}
+ .grid-cards{grid-template-columns:1fr 1fr}.card{padding:19px 14px;min-height:225px;transform:translate3d(0,0,15px) rotateY(0) rotateZ(0)!important}.card h3{font-size:15px}.card p{font-size:10px}.card .glyph{margin:20px 0 12px}
+ .split{grid-template-columns:1fr;gap:28px}.orbit-panel{height:300px;order:2}.steps{order:1}
+ .price-card{padding:25px 19px}.price-row{gap:12px}.price{font-size:55px}.price-card h2{font-size:38px}.included{grid-template-columns:1fr;gap:12px}
+ .faq{grid-template-columns:1fr;gap:20px}summary{font-size:13px}
+}
+@media(max-width:370px){.grid-cards{grid-template-columns:1fr}.card{min-height:180px}.price-row{flex-direction:column}.price small{text-align:left}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none;filter:none}}
+</style></head>
+<body>
+<div class="progress" id="progress"></div>
+<nav class="nav"><a class="brand" href="#top"><i>◉</i><span>CERCLE <b>CHINOIS</b> ⭕</span></a>
+<div class="navlinks"><a href="#programme">Programme</a><a href="#methode">La méthode</a><a href="#prix">Accès</a><a class="contact" href="https://www.snapchat.com/add/mullvadlover?share_id=YuKE2QoB_Dg&locale=fr-BE" target="_blank" rel="noopener">Contact ↗</a></div>
+<button class="menu" id="menu" aria-label="Ouvrir le menu">☰</button><div class="mobile" id="mobile"><a href="#programme">Programme</a><a href="#methode">La méthode</a><a href="#prix">Accès</a><a href="https://www.snapchat.com/add/mullvadlover?share_id=YuKE2QoB_Dg&locale=fr-BE" target="_blank" rel="noopener">Me contacter sur Snapchat ↗</a></div></nav>
+<main id="top">
+<section class="hero" id="hero"><div class="hero-sticky">
+<div class="ambient"></div><div class="floor"></div>
+<div class="intro-copy" id="intro"><div class="eyebrow">Une expérience · Formation resell</div><h1>DEUX POINTS.<br><span>UN CERCLE.</span></h1><p>Deux personnes. Deux extrémités. Un même objectif : comprendre les coulisses du resell chinois.</p><a href="#programme">Entrer dans le cercle&nbsp; ↘</a></div>
+<div class="scene" id="scene" aria-label="Scène 3D avec deux personnages humains gris face à face sur un cercle">
+<canvas id="human3d"></canvas>
+<div class="scene-light"></div><div class="world"><div class="disc"></div><div class="outer-ring"></div><div class="inner-ring"></div><div class="axis"></div><div class="person top"><div class="halo"></div><div class="head"></div><div class="body"></div><div class="label">POINT A</div></div><div class="person bottom"><div class="halo"></div><div class="head"></div><div class="body"></div><div class="label">POINT B</div></div><div class="center-mark">⭕</div><div class="coord c1">01 / ORIGINE</div><div class="coord c2">02 / OBJECTIF</div><i class="pip a"></i><i class="pip b"></i></div></div>
+<div class="side-data"><b>CC / IMMERSIVE SYSTEM</b>TOP VIEW — 3D SCENE<br>SCROLL TO APPROACH</div><div class="scene-counter">00 <span style="color:#786d70">/ 04</span></div><div class="scroll-cue"><i></i> SCROLLE POUR AVANCER</div>
+</div></section>
+
+<section class="section" id="programme"><div class="wrap"><div class="heading reveal"><div><div class="num">01 / LA FORMATION</div><h2>Le resell,<br><span>de l'intérieur.</span></h2><p class="lead">Une introduction structurée pour découvrir les étapes du resell chinois, apprendre à vérifier les informations et comprendre les coûts avant de prendre une décision.</p></div><div class="num">CC—001</div></div>
+<div class="grid-cards">
+<article class="card reveal"><small>MODULE / 01</small><div class="glyph">⌕</div><h3>Recherche produit</h3><p>Étudier la demande, comparer les offres et vérifier l'origine, la qualité et l'authenticité.</p></article>
+<article class="card reveal"><small>MODULE / 02</small><div class="glyph">◈</div><h3>Contact fournisseur</h3><p>Le contact d'un fournisseur est inclus dans la formation, avec les points à vérifier avant toute commande.</p></article>
+<article class="card reveal"><small>MODULE / 03</small><div class="glyph">⌗</div><h3>Calcul des coûts</h3><p>Comprendre achat, transport, taxes, frais de plateforme, retours et marge éventuelle.</p></article>
+<article class="card reveal"><small>MODULE / 04</small><div class="glyph">▤</div><h3>Revente</h3><p>Créer une annonce claire, décrire fidèlement l'article et communiquer honnêtement.</p></article>
+<article class="card reveal"><small>MODULE / 05</small><div class="glyph">◎</div><h3>Organisation</h3><p>Découvrir le suivi des commandes, les délais, la réception et le service après-vente.</p></article>
+<article class="card reveal"><small>MODULE / 06</small><div class="glyph">✧</div><h3>Mon accompagnement</h3><p>Tu bénéficies aussi d'une aide de ma part pour t'orienter et comprendre les différentes étapes.</p></article>
+</div></div></section>
+
+<section class="section alt" id="methode"><div class="wrap split"><div class="orbit-panel reveal"><div class="orbit-grid"></div><div class="mini"></div><div class="panel-label">CC / PROCESS ENGINE — 02</div></div><div><div class="reveal"><div class="num">02 / LE PARCOURS</div><h2>Du premier<br><span class="text-red">contact à la vente.</span></h2><p class="lead">Le resell ne se limite pas à acheter moins cher. Il faut vérifier chaque détail, anticiper les frais et respecter les règles.</p></div><div class="steps">
+<div class="step reveal"><i>01</i><div><h3>Observer le marché</h3><p>Repérer un produit autorisé et vérifier qu'il existe une demande réelle.</p></div></div>
+<div class="step reveal"><i>02</i><div><h3>Vérifier le fournisseur</h3><p>Examiner son identité, ses conditions, ses délais et sa fiabilité avant de payer.</p></div></div>
+<div class="step reveal"><i>03</i><div><h3>Calculer précisément</h3><p>Évaluer le coût complet. Le chiffre d'affaires n'est pas le bénéfice.</p></div></div>
+<div class="step reveal"><i>04</i><div><h3>Vendre correctement</h3><p>Proposer des articles authentiques et respecter les règles fiscales, douanières et des plateformes.</p></div></div>
+</div></div></div></section>
+
+<section class="section price-section" id="prix"><div class="wrap"><div class="heading reveal"><div><div class="num">03 / ACCÈS PRIVÉ</div><h2>À toi de<br><span>rejoindre le cercle.</span></h2><p class="lead">Contacte-moi sur Snapchat pour recevoir les informations et organiser ton inscription.</p></div><div class="num">CC—003</div></div>
+<div class="price-card reveal"><div class="price-row"><div><div class="num">CERCLE CHINOIS ⭕ / FORMATION</div><h2>Accès à la formation.</h2><p>Les bases du resell chinois, le contact d'un fournisseur et une aide de ma part pour t'accompagner dans ta découverte.</p></div><div class="price">40€<small>PRIX UNIQUE</small></div></div>
+<ul class="included"><li>Formation resell chinois</li><li>Contact d'un fournisseur</li><li>Aide de ma part</li><li>Découverte des étapes de revente</li></ul>
+<a class="action" href="https://www.snapchat.com/add/mullvadlover?share_id=YuKE2QoB_Dg&locale=fr-BE" target="_blank" rel="noopener">Me contacter sur Snapchat&nbsp; ↗</a>
+<p class="note">Le paiement s'effectue via PayPal après prise de contact et confirmation des modalités. Aucun paiement n'est collecté directement sur ce site. Aucun revenu ni bénéfice n'est garanti.</p></div></div></section>
+
+<section class="section"><div class="wrap faq"><div class="reveal"><div class="num">04 / FAQ</div><h2>Avant de<br><span class="text-red">commencer.</span></h2><p class="lead">Les réponses aux questions essentielles.</p></div><div class="faq-list">
+<details class="reveal"><summary>Comment acheter la formation ?</summary><p>Contacte-moi sur Snapchat. Nous échangeons sur le contenu et les modalités, puis le paiement est organisé via PayPal.</p></details>
+<details class="reveal"><summary>Quel est le prix ?</summary><p>La formation est proposée au prix unique de 40 €.</p></details>
+<details class="reveal"><summary>Le contact fournisseur est-il inclus ?</summary><p>Oui, le contact d'un fournisseur est inclus, ainsi qu'une aide de ma part. Vérifie toujours le fournisseur et ses conditions avant toute commande.</p></details>
+<details class="reveal"><summary>Les bénéfices sont-ils garantis ?</summary><p>Non. Les résultats dépendent du marché, des coûts, des frais, des règles applicables et de la gestion de l'activité. Aucun bénéfice n'est garanti.</p></details>
+</div></div></section></main>
+<footer><div class="wrap"><div class="footrow"><a class="brand" href="#top"><i>◉</i><span>CERCLE <b>CHINOIS</b> ⭕</span></a><a class="snap" href="https://www.snapchat.com/add/mullvadlover?share_id=YuKE2QoB_Dg&locale=fr-BE" target="_blank" rel="noopener">SNAPCHAT — CONTACT ↗</a></div><p class="legal">© 2026 Cercle Chinois. Formation éducative : aucun revenu ou bénéfice n'est garanti. Toute activité de revente doit respecter les lois applicables, les obligations fiscales et douanières, les règles des plateformes et les droits de propriété intellectuelle. Ne propose jamais de contrefaçons ou de produits dont l'authenticité n'est pas vérifiée.</p></div></footer>
+<script>
+(()=>{const $=s=>document.querySelector(s),hero=$('#hero'),scene=$('#scene'),intro=$('#intro'),bar=$('#progress'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -35px'});document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+let ticking=false;function update(){const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;bar.style.width=(max?y/max*100:0)+'%';if(!reduced){const r=hero.getBoundingClientRect(),span=hero.offsetHeight-innerHeight,p=Math.max(0,Math.min(1,-r.top/Math.max(1,span)));const mobile=innerWidth<620;
+ // Camera move: begin with overhead view, then approach the two figures and the centre of the circle.
+ const scale=1+p*(mobile?2.15:2.55);const tilt=p*(mobile?9:13);const turn=p*42;
+ scene.style.transform=`translate(-50%,-50%) scale(${scale}) rotate(${turn}deg)`;
+ scene.style.filter=`brightness(${1+p*.27}) saturate(${1+p*.6})`;
+ scene.style.opacity=String(1-Math.max(0,p-.78)*2.8);
+ intro.style.transform=`translate3d(${-p*48}px,${-p*110}px,0) scale(${1-p*.19})`;intro.style.opacity=String(1-Math.min(1,p*1.65));
+ const world=scene.querySelector('.world');world.style.transform=`rotateX(${58-tilt}deg) rotateZ(${-8+turn*.12}deg)`;
+ }ticking=false}
+addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(update);ticking=true}},{passive:true});addEventListener('resize',update,{passive:true});update();
+
+// Les panneaux flottent dans l'espace et se réorientent doucement avec le scroll.
+const depthCards=[...document.querySelectorAll('.card,.step,.faq-list details,.price-card,.orbit-panel')];
+function depthMotion(){
+  if(reduced) return;
+  const vh=innerHeight;
+  depthCards.forEach((el,i)=>{
+    const r=el.getBoundingClientRect();
+    if(r.bottom < -100 || r.top > vh+100) return;
+    const center=(r.top+r.height/2-vh/2)/(vh/2);
+    const drift=Math.max(-1,Math.min(1,center));
+    const base=innerWidth<620?8:24;
+    if(el.classList.contains('card')){
+      const z=base+Math.max(0,1-Math.abs(drift))*24;
+      const ry=(i%2===0?1:-1)*drift*(innerWidth<620?2:6);
+      el.style.transform=`translate3d(${(i%3-1)*3}px,${drift*-7}px,${z}px) rotateY(${ry}deg) rotateX(${-drift*2}deg)`;
+    } else if(!el.matches(':hover')){
+      el.style.transform=`perspective(1100px) translateZ(${base*.45}px) rotateY(${drift*-2.5}deg)`;
+    }
+  });
+}
+addEventListener('scroll',()=>requestAnimationFrame(depthMotion),{passive:true});
+addEventListener('resize',depthMotion,{passive:true});depthMotion();
+
+const menu=$('#menu'),mobile=$('#mobile');menu.addEventListener('click',()=>{let open=mobile.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});mobile.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mobile.classList.remove('open');menu.textContent='☰';menu.setAttribute('aria-expanded','false')}));
+})();
+</script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const host = document.getElementById('scene');
+const canvas = document.getElementById('human3d');
+if (host && canvas) {
+  const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.setSize(host.clientWidth, host.clientHeight, false);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+
+  const scene3 = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+  camera.position.set(0, 13, 14);
+  camera.lookAt(0, 0, 0);
+
+  scene3.add(new THREE.HemisphereLight(0xcbd1dc, 0x171014, 2.0));
+  const key = new THREE.DirectionalLight(0xffffff, 3.2);
+  key.position.set(-5, 10, 7); scene3.add(key);
+  const redLight = new THREE.PointLight(0xff183c, 48, 16);
+  redLight.position.set(0, 3, 0); scene3.add(redLight);
+  const rimLight = new THREE.PointLight(0xb7c7df, 30, 18);
+  rimLight.position.set(5, 4, -5); scene3.add(rimLight);
+
+  const grey = new THREE.MeshStandardMaterial({color:0x85888d, roughness:.72, metalness:.12});
+  const lightGrey = new THREE.MeshStandardMaterial({color:0xb8bbc0, roughness:.66, metalness:.08});
+  const darkGrey = new THREE.MeshStandardMaterial({color:0x45484e, roughness:.82});
+  const skinGrey = new THREE.MeshStandardMaterial({color:0xaeb1b5, roughness:.78});
+  const redMetal = new THREE.MeshStandardMaterial({color:0x7d1025, metalness:.75, roughness:.28, emissive:0x31000a});
+  const glowMat = new THREE.MeshBasicMaterial({color:0xff405b});
+
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(5.15, 128),
+    new THREE.MeshStandardMaterial({color:0x100b0e, roughness:.48, metalness:.38}));
+  ground.rotation.x = -Math.PI/2; ground.position.y = -0.13; scene3.add(ground);
+
+  function ring(radius, tube, y, material) {
+    const mesh = new THREE.Mesh(new THREE.TorusGeometry(radius, tube, 12, 160), material);
+    mesh.rotation.x = Math.PI/2; mesh.position.y = y; scene3.add(mesh); return mesh;
+  }
+  ring(5.22,.045,.02,redMetal);
+  ring(4.72,.012,.035,lightGrey);
+  ring(3.55,.018,.045,redMetal);
+  ring(2.15,.009,.05,lightGrey);
+
+  const grid = new THREE.GridHelper(16, 32, 0x571321, 0x32121b);
+  grid.position.y = -.16; grid.material.transparent = true; grid.material.opacity = .22; scene3.add(grid);
+
+  const centre = new THREE.Mesh(new THREE.CylinderGeometry(.42,.52,.16,64),
+    new THREE.MeshStandardMaterial({color:0x2a0a12, metalness:.7, roughness:.24, emissive:0x570719}));
+  centre.position.y=.08; scene3.add(centre);
+  const centreRing = new THREE.Mesh(new THREE.TorusGeometry(.62,.018,10,80), glowMat);
+  centreRing.rotation.x=Math.PI/2; centreRing.position.y=.18; scene3.add(centreRing);
+
+  function limb(parent, a, b, radius, material, radius2=radius) {
+    const start = new THREE.Vector3(...a), end = new THREE.Vector3(...b);
+    const dir = new THREE.Vector3().subVectors(end,start);
+    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius2,radius,dir.length(),12),material);
+    mesh.position.copy(start).add(end).multiplyScalar(.5);
+    mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());
+    parent.add(mesh); return mesh;
+  }
+  function ball(parent, pos, scale, material, segments=24) {
+    const m=new THREE.Mesh(new THREE.SphereGeometry(1,segments,segments),material);
+    m.position.set(...pos);m.scale.set(...scale);parent.add(m);return m;
+  }
+  function makeHuman(z, facing) {
+    const g=new THREE.Group(); g.position.set(0,0,z); g.rotation.y=facing; scene3.add(g);
+    // Anatomical proportions: simple, neutral, grey human figures, viewed from behind.
+    ball(g,[0,1.58,0],[.22,.27,.22],skinGrey,32); // head
+    limb(g,[0,1.34,0],[0,1.48,0],.095,skinGrey); // neck
+    // torso, shoulders and pelvis
+    ball(g,[0,1.03,0],[.34,.48,.21],grey,32);
+    ball(g,[0,1.31,0],[.43,.17,.22],lightGrey,28);
+    ball(g,[0,.64,0],[.27,.22,.19],darkGrey,24);
+    // arms hang naturally at each side
+    for (const s of [-1,1]) {
+      limb(g,[s*.34,1.27,0],[s*.43,.83,.025],.105,grey,.085);
+      ball(g,[s*.43,.82,.025],[.09,.11,.09],skinGrey,16);
+      limb(g,[s*.43,.82,.025],[s*.39,.48,.07],.075,lightGrey,.065);
+      ball(g,[s*.39,.43,.07],[.07,.10,.065],skinGrey,16);
+      // subtle shoulder seam
+      ball(g,[s*.34,1.29,-.01],[.13,.14,.22],lightGrey,18);
+    }
+    // legs, trousers and understated shoes
+    for (const s of [-1,1]) {
+      limb(g,[s*.14,.62,0],[s*.16,.31,.015],.14,darkGrey,.115);
+      limb(g,[s*.16,.31,.015],[s*.17,.08,.04],.105,grey,.085);
+      ball(g,[s*.17,.075,.13],[.12,.075,.23],darkGrey,18);
+    }
+    // back panel gives a readable shoulder-blade / jacket silhouette
+    ball(g,[0,1.02,-.205],[.235,.34,.025],lightGrey,24);
+    // subtle vertical jacket seam
+    limb(g,[0,.82,-.232],[0,1.25,-.232],.009,darkGrey);
+    return g;
+  }
+  const personA=makeHuman(-3.65,0);       // faces toward the centre
+  const personB=makeHuman(3.65,Math.PI);  // faces toward the centre
+  personA.scale.setScalar(1.05); personB.scale.setScalar(1.05);
+
+  // Small red locator lights around the perimeter.
+  for(let i=0;i<24;i++){
+    const a=i/24*Math.PI*2;
+    const dot=new THREE.Mesh(new THREE.SphereGeometry(.035,10,10),glowMat);
+    dot.position.set(Math.cos(a)*5.22,.07,Math.sin(a)*5.22);scene3.add(dot);
+  }
+
+
+  // Atmosphère cinématique : poussière lumineuse, fragments rouges et anneaux orbitaux.
+  const particleCount = 520;
+  const particlePositions = new Float32Array(particleCount * 3);
+  const particleSpeeds = new Float32Array(particleCount);
+  for (let i=0;i<particleCount;i++){
+    const radius=6+Math.random()*17;
+    const angle=Math.random()*Math.PI*2;
+    particlePositions[i*3]=Math.cos(angle)*radius;
+    particlePositions[i*3+1]=Math.random()*8-1.5;
+    particlePositions[i*3+2]=Math.sin(angle)*radius;
+    particleSpeeds[i]=.15+Math.random()*.55;
+  }
+  const particleGeo=new THREE.BufferGeometry();
+  particleGeo.setAttribute('position',new THREE.BufferAttribute(particlePositions,3));
+  const particleMat=new THREE.PointsMaterial({color:0xff536b,size:.035,transparent:true,opacity:.7,
+    blending:THREE.AdditiveBlending,depthWrite:false});
+  const particles=new THREE.Points(particleGeo,particleMat);
+  scene3.add(particles);
+
+  const orbitGroup=new THREE.Group();
+  scene3.add(orbitGroup);
+  for(let i=0;i<3;i++){
+    const arc=new THREE.Mesh(
+      new THREE.TorusGeometry(6.1+i*.48,.012,8,180),
+      new THREE.MeshBasicMaterial({color:i===1?0xff2948:0x9b263b,transparent:true,opacity:.38-i*.07})
+    );
+    arc.rotation.x=Math.PI/2+(i-1)*.12;
+    arc.rotation.z=i*.48;
+    orbitGroup.add(arc);
+  }
+  const verticalBeams=[];
+  for(let i=0;i<12;i++){
+    const a=i/12*Math.PI*2;
+    const beam=new THREE.Mesh(
+      new THREE.CylinderGeometry(.008,.025,1.3,8),
+      new THREE.MeshBasicMaterial({color:0xff2948,transparent:true,opacity:.22})
+    );
+    beam.position.set(Math.cos(a)*5.22,.65,Math.sin(a)*5.22);
+    scene3.add(beam); verticalBeams.push(beam);
+  }
+
+  function resize(){
+    const w=host.clientWidth,h=host.clientHeight;
+    renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(host); resize();
+
+  function render(){
+    const hero=document.getElementById('hero');
+    const rect=hero.getBoundingClientRect();
+    const progress=Math.max(0,Math.min(1,-rect.top/Math.max(1,hero.offsetHeight-innerHeight)));
+    // Scroll-driven camera dolly: start overhead and gradually lower/approach the two people.
+    // Départ : caméra haute, décalée sur le côté, avec le cercle entier visible.
+    // Arrivée : travelling orbital vers une vue latérale rapprochée,
+    // où les deux personnages se font face et occupent presque tout le cadre.
+    const smooth = progress*progress*(3-2*progress);
+    const start = new THREE.Vector3(-5.5, 15.5, 18.5);
+    const finish = new THREE.Vector3(10.5, 4.0, 0.0);
+    camera.position.copy(start).lerp(finish, smooth);
+    camera.fov = 43 + smooth*12;
+    camera.updateProjectionMatrix();
+    camera.lookAt(0, .85, 0);
+    redLight.intensity=42+progress*28;
+    orbitGroup.rotation.y=performance.now()*.00012;
+    particles.rotation.y=performance.now()*.000018;
+    particleMat.opacity=.48+Math.sin(performance.now()*.0007)*.16;
+    verticalBeams.forEach((beam,i)=>{
+      beam.scale.y=.65+Math.sin(performance.now()*.001+i)*.3;
+      beam.material.opacity=.13+Math.abs(Math.sin(performance.now()*.0012+i))*.22;
+    });
+    personA.rotation.y=Math.sin(performance.now()*.00045)*.025;
+    personB.rotation.y=Math.PI+Math.sin(performance.now()*.00045+.8)*.025;
+    renderer.render(scene3,camera);
+    requestAnimationFrame(render);
+  }
+  render();
+}
+</script>
+
+</body></html>
